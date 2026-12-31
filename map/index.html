@@ -1,34 +1,40 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Thiết kế map: Diamond Treasure</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Baloo+2:wght@800&display=swap">
-  <script type="module" crossorigin src="../assets/index-DCbBjQc9.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/backdrop-Bh-FWEZC.js">
-  <link rel="modulepreload" crossorigin href="../assets/custom-l6IDTSVx.js">
-  <link rel="stylesheet" crossorigin href="../assets/index-DLI6qyuB.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap">
+  <script type="module" crossorigin src="../assets/index-Bfqpjnip.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/backdrop-CAy0F_6d.js">
+  <link rel="modulepreload" crossorigin href="../assets/custom-BgqjYUkP.js">
+  <link rel="stylesheet" crossorigin href="../assets/custom-DC0P9yxa.css">
+  <link rel="stylesheet" crossorigin href="../assets/index-C9yuJkux.css">
 </head><body>
-<header><h1>Thiết kế map</h1><button id="list">Danh sách map</button><button id="fresh">Map mới</button><a class="btn" href="../">Về game</a></header>
+<header><a class="btn quiet" href="../">Về game</a><h1>Thiết kế map</h1><input id="mname" maxlength="40" aria-label="Tên map"><button class="quiet" id="list">Danh sách map</button><button class="quiet" id="fresh">Tạo map mới</button><button id="try" class="main">Chơi thử</button></header>
 <main>
 <section id="tiles" aria-label="Các ô để kéo vào map"></section>
 <section id="work">
-<div id="tools"><button id="hand" aria-pressed="true">Di chuyển</button><button id="undo">Hoàn tác</button><button id="redo">Làm lại</button><button id="try" class="main">Chơi thử</button></div>
+<div id="tools"><button class="quiet" id="hand" aria-pressed="true">Di chuyển</button><button class="quiet" id="undo" title="Ctrl+Z hoặc ⌘Z">Hoàn tác</button><button class="quiet" id="redo" title="Ctrl+Shift+Z hoặc ⇧⌘Z">Làm lại</button></div>
 <div id="wrap"><canvas id="scene" aria-hidden="true"></canvas><canvas id="board" tabindex="0" role="application" aria-label="Khung vẽ map. Phím mũi tên để chọn ô, Enter để đặt, Delete để xoá."></canvas></div>
 <p id="say" role="status"></p>
 </section>
 <aside>
-<label>Tên map<input id="mname" maxlength="40"></label>
-<label>Gợi ý cho người chơi<textarea id="mhint" rows="2" maxlength="160"></textarea></label>
-<div class="two"><label>Rộng (ô)<input id="mw" type="number" min="5" max="40"></label><label>Cao (ô)<input id="mh" type="number" min="4" max="60"></label></div>
-<label>Kim cương cần để mở cửa<span class="of"><input id="need" type="number" min="0" max="999"><span id="gems"></span></span></label>
-<label class="tick"><input id="lava" type="checkbox">Dung nham dâng từ đáy</label>
-<div class="two" id="lavas"><label>Bắt đầu sau (giây)<input id="lstart" type="number" min=".5" step=".5"></label><label>Mỗi hàng (giây)<input id="levery" type="number" min=".25" step=".25"></label></div>
+<div id="props">
+<section><h2>Luật chơi</h2>
+<div class="prop"><span>Kích thước</span><span class="ctl"><input id="mw" type="number" min="5" max="70" aria-label="Rộng (ô)">×<input id="mh" type="number" min="4" max="60" aria-label="Cao (ô)"></span></div>
+<label class="prop"><span>Kim cương cần</span><span class="ctl"><input id="need" type="number" min="0" max="999"><span id="gems"></span></span></label>
+<label class="prop"><span>Dung nham dâng từ đáy</span><input id="lava" type="checkbox"></label>
+<div id="lavas"><label class="prop"><span>Bắt đầu sau</span><span class="ctl"><input id="lstart" type="number" min=".5" step=".5">giây</span></label><label class="prop"><span>Mỗi hàng</span><span class="ctl"><input id="levery" type="number" min=".25" step=".25">giây</span></label></div>
+</section>
+<section><h2>Trong game</h2>
+<label>Gợi ý cho người chơi<textarea id="mhint" rows="3" maxlength="160"></textarea></label>
 <label>Dùng map này thay cho<select id="slot"></select></label>
-<ul id="checks"></ul>
-<div class="row"><button id="link">Sao chép link</button><button id="file">Sao chép file</button></div>
+</section>
+<section><h2>Chia sẻ</h2><div class="row"><button id="link">Sao chép link</button><button id="file">Sao chép file</button></div></section>
+</div>
+<section id="verdict"><h2>Kiểm tra map</h2><ul id="checks"></ul></section>
 </aside>
 </main>
-<dialog id="maps" aria-labelledby="mt"><div class="top"><h2 id="mt">Danh sách map</h2><button class="close">Đóng</button></div>
-<div class="row"><input id="find" type="search" placeholder="Tìm theo tên" aria-label="Tìm map theo tên"><button id="out">Xuất tất cả</button><button id="in">Nhập file</button><input id="pick" type="file" accept=".json,application/json" hidden></div>
+<dialog id="maps" aria-labelledby="mt"><div class="bar"><div class="top"><h2 id="mt">Danh sách map</h2><button class="close quiet">Đóng</button></div>
+<div class="row"><input id="find" type="search" placeholder="Tìm theo tên" aria-label="Tìm map theo tên"><button id="out">Xuất tất cả</button><button id="in">Nhập file</button><input id="pick" type="file" accept=".json,application/json" hidden></div></div>
 <h3>Map của tôi</h3><div class="cards" id="mine"></div><h3>Sửa từ màn có sẵn</h3><div class="cards" id="stock"></div></dialog>
 <dialog id="play" aria-labelledby="pt"><div class="top"><h2 id="pt">Chơi thử</h2><button class="close">Quay lại sửa</button></div><p id="result" role="status"></p><div id="stage"></div></dialog>
 </body></html>
